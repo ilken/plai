@@ -47,11 +47,11 @@ export default function Home() {
     '@type': 'SportsEvent',
     name: 'Premier League Match Predictions',
     description: 'AI-Powered Premier League Match Predictions and Analysis',
-    url: 'https://www.plaifootball.com/',
+    url: 'https://ilken.pages.dev/plai/',
     organizer: {
       '@type': 'Organization',
       name: 'PLAI',
-      url: 'https://www.plaifootball.com/',
+      url: 'https://ilken.pages.dev/plai/',
     },
     sport: 'Soccer',
     competitor: predictions.map(p => ({
@@ -75,18 +75,15 @@ export default function Home() {
         <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta httpEquiv="x-dns-prefetch-control" content="on" />
-        <link rel="dns-prefetch" href="https://www.plaifootball.com" />
-        <link rel="preconnect" href="https://www.plaifootball.com" />
         <meta name="format-detection" content="telephone=no" />
-        <link rel="canonical" href="https://www.plaifootball.com/" />
+        <link rel="canonical" href="https://ilken.pages.dev/plai/" />
         <meta name="author" content="PLAI" />
 
         {/* Open Graph Tags */}
         <meta property="og:title" content="PLAI | Premier League Match Analysis & Predictions" />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://www.plaifootball.com/og-image.jpg" />
-        <meta property="og:url" content="https://www.plaifootball.com/" />
+        <meta property="og:url" content="https://ilken.pages.dev/plai/" />
         <meta property="og:site_name" content="PLAI" />
         <meta property="og:locale" content="en_GB" />
 
@@ -99,7 +96,6 @@ export default function Home() {
           name="twitter:description"
           content="Get accurate Premier League football predictions powered by AI. View match analysis, probability scores, and betting insights for upcoming fixtures."
         />
-        <meta name="twitter:image" content="https://www.plaifootball.com/og-image.jpg" />
 
         {/* Additional SEO Meta Tags */}
         <meta
