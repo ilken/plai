@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.plaifootball.com/sitemap.xml
+Sitemap: https://ilken.pages.dev/plai/sitemap.xml
