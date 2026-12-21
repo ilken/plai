@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://ilken.pages.dev/plai/:path*",
+      "permanent": true
+    }
+  ]
+}
