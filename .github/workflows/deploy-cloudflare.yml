@@ -1,0 +1,41 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build
+        run: yarn build
+
+      # Served at ilken.pages.dev/plai/ by the portfolio's proxy. Match pages are one
+      # exported [id].html that reads the id from the URL, so every id rewrites to it.
+      - name: Nest the export under its subpath
+        run: |
+          mkdir deploy
+          cp -r out deploy/plai
+          echo '/plai/matches/* /plai/matches/[id] 200' > deploy/_redirects
+
+      - name: Deploy
+        run: npx --yes wrangler@4 pages deploy deploy --project-name plai --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
